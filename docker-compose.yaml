@@ -10,9 +10,7 @@ services:
     restart: unless-stopped
 
   minio:
-    image: quay.io/minio/minio:latest
-    pull_policy: never
-    command: server /data --console-address ":9001"
+    image: bitnamilegacy/minio:2024.6.13
     environment:
       MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
       MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
@@ -41,6 +39,8 @@ services:
       AT_API_KEY: ${AT_API_KEY:-}
       AT_SENDER_ID: ${AT_SENDER_ID:-}
       AT_SANDBOX: ${AT_SANDBOX:-true}
+      PLATFORM_ADMIN_EMAIL: ${PLATFORM_ADMIN_EMAIL}
+      PLATFORM_ADMIN_PASSWORD: ${PLATFORM_ADMIN_PASSWORD}
     depends_on:
       - postgres
       - minio
@@ -82,7 +82,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - ./schoolfrontend/dist:/srv
-      - ./stanfordos-website/stanford/out:/srv-www
+      - ./leaddevs/out:/srv-www
       - caddy-data:/data
     depends_on:
       - backend
