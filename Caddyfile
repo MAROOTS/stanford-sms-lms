@@ -18,7 +18,7 @@ stanfordos.co.ke, www.stanfordos.co.ke, *.stanfordos.co.ke {
 	handle @www {
 		root * /srv-www
 		encode gzip
-		try_files {path} {path}.html {path}/index.html /404.html
+		try_files {path} {path}.html {path}/index.html
 		file_server
 	}
 

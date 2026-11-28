@@ -82,7 +82,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - ./schoolfrontend/dist:/srv
-      - ./leaddevs/out:/srv-www
+      - ./leaddevs/dist:/srv-www
       - caddy-data:/data
     depends_on:
       - backend
